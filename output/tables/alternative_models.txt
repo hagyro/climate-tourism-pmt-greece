@@ -1,0 +1,243 @@
+================================================================================
+ALTERNATIVE SEM SPECIFICATIONS, BOOTSTRAPPED MEDIATION & INVARIANCE
+Script: 12_alternative_models.py
+================================================================================
+
+Data loaded: 580 observations, 63 variables
+================================================================================
+PART 1: ALTERNATIVE SEM SPECIFICATIONS
+================================================================================
+
+Sample size (listwise deletion): 580
+
+----------------------------------------------------------------------
+MODEL A — Baseline PMT Mediation (Current Specification)
+----------------------------------------------------------------------
+chi2=458.72  df=111  chi2/df=4.1326  CFI=0.9006  TLI=0.8782  RMSEA=0.0736  AIC=82.42  BIC=265.67
+
+  Structural paths:
+  DV                 IV            Est       SE        z        p
+  VULN               SEV         0.487    0.063    7.731   0.0000 ***
+  SE                 SEV         0.339    0.063    5.425   0.0000 ***
+  SE                 VULN        0.340    0.065    5.241   0.0000 ***
+  RE                 SEV        -0.019    0.073   -0.262   0.7936 
+  RE                 VULN        0.858    0.102    8.422   0.0000 ***
+  pm_destination     SEV         0.068    0.095    0.723   0.4697 
+  pm_destination     VULN        1.293    0.238    5.425   0.0000 ***
+  pm_destination     SE         -0.203    0.078   -2.597   0.0094 **
+  pm_destination     RE         -0.078    0.175   -0.446   0.6559 
+
+----------------------------------------------------------------------
+MODEL B — Direct-Only (No Mediation)
+----------------------------------------------------------------------
+chi2=423.31  df=110  chi2/df=3.8483  CFI=0.9105  TLI=0.8893  RMSEA=0.0701  AIC=84.54  BIC=272.15
+
+  Structural paths:
+  DV                 IV            Est       SE        z        p
+  pm_destination     SEV         0.064    0.094    0.682   0.4953 
+  pm_destination     VULN        1.055    0.172    6.124   0.0000 ***
+  pm_destination     SE         -0.095    0.092   -1.035   0.3005 
+  pm_destination     RE          0.087    0.160    0.547   0.5842 
+
+----------------------------------------------------------------------
+MODEL C — Reverse Causation (PM -> PMT Constructs)
+----------------------------------------------------------------------
+chi2=664.83  df=117  chi2/df=5.6823  CFI=0.8434  TLI=0.8166  RMSEA=0.0899  AIC=69.71  BIC=226.78
+
+  Structural paths:
+  DV                 IV                   Est       SE        z        p
+  SEV                pm_destination     0.182    0.026    7.000   0.0000 ***
+  VULN               pm_destination     0.405    0.033   12.341   0.0000 ***
+  SE                 pm_destination     0.145    0.029    5.027   0.0000 ***
+  RE                 pm_destination     0.342    0.037    9.250   0.0000 ***
+
+----------------------------------------------------------------------
+MODEL D — Coping as Moderator (Interaction Terms, OLS with Composites)
+----------------------------------------------------------------------
+  N=580, R2=0.3205, Adj.R2=0.3134
+  F=45.04, p=3.63e-45
+  AIC=1562.29, BIC=1592.83
+
+  Coefficients:
+  Variable                         B       SE        t        p
+  sev_mean                     0.137    0.047    2.944   0.0034 **
+  vuln_mean                    0.976    0.260    3.755   0.0002 ***
+  se_mean                      0.200    0.260    0.772   0.4405 
+  re_mean                      0.310    0.255    1.217   0.2241 
+  vuln_se_interaction         -0.058    0.068   -0.846   0.3977 
+  vuln_re_interaction         -0.022    0.066   -0.341   0.7332 
+
+================================================================================
+MODEL COMPARISON TABLE
+================================================================================
+
+  Model                                             chi2    df  chi2/df     CFI     TLI   RMSEA        AIC        BIC
+  -----------------------------------------------------------------------------------------------------------
+  A: Baseline PMT Mediation                       458.72   111    4.133  0.9006  0.8782  0.0736      82.42     265.67
+  B: Direct-Only (No Mediation)                   423.31   110    3.848  0.9105  0.8893  0.0701      84.54     272.15
+  C: Reverse Causation                            664.83   117    5.682  0.8434  0.8166  0.0899      69.71     226.78
+  D: Coping as Moderator (OLS)                       ---   ---      ---     ---     ---     ---    1562.29    1592.83
+
+  Note: Model D uses OLS regression with composite scores; SEM fit indices not applicable.
+  Lower AIC/BIC indicates better fit. CFI > 0.90, TLI > 0.90, RMSEA < 0.08 acceptable.
+
+
+================================================================================
+PART 2: BOOTSTRAPPED MEDIATION CONFIDENCE INTERVALS
+================================================================================
+
+Using composite scores (item means) and 1000 bootstrap iterations.
+Method: product of coefficients (a*b) with percentile and bias-corrected CIs.
+
+----------------------------------------------------------------------
+Mediation 1: SEV -> VULN -> pm_destination
+----------------------------------------------------------------------
+  N = 580, Valid bootstrap samples = 1000
+  Path a (SEV -> VULN):        0.2473
+  Path b (VULN -> PM | SEV):   0.7974
+  Direct effect (c'):          0.1538
+  Indirect effect (a*b):       0.1972
+  Total effect (c' + a*b):     0.3510
+  Bootstrap SE:                0.0277
+  95% Percentile CI:           [0.1462, 0.2571]
+  95% Bias-Corrected CI:       [0.1456, 0.2570]
+  Percentile CI does NOT include zero -> SIGNIFICANT
+  Bias-corrected CI does NOT include zero -> SIGNIFICANT
+
+----------------------------------------------------------------------
+Mediation 2: SEV -> VULN -> re_mean (Response Efficacy)
+----------------------------------------------------------------------
+  N = 580, Valid bootstrap samples = 1000
+  Path a (SEV -> VULN):        0.2473
+  Path b (VULN -> RE | SEV):   0.5113
+  Direct effect (c'):          0.0873
+  Indirect effect (a*b):       0.1265
+  Total effect (c' + a*b):     0.2138
+  Bootstrap SE:                0.0204
+  95% Percentile CI:           [0.0890, 0.1681]
+  95% Bias-Corrected CI:       [0.0888, 0.1677]
+  Percentile CI does NOT include zero -> SIGNIFICANT
+  Bias-corrected CI does NOT include zero -> SIGNIFICANT
+
+================================================================================
+MEDIATION SUMMARY TABLE
+================================================================================
+
+  Path                             Indirect    Boot SE            95% Pctl CI              95% BC CI     Sig?
+  ------------------------------------------------------------------------------------------------------
+  SEV->VULN->PM                      0.1972     0.0277 [  0.1462,   0.2571] [  0.1456,   0.2570]      Yes
+  SEV->VULN->RE                      0.1265     0.0204 [  0.0890,   0.1681] [  0.0888,   0.1677]      Yes
+
+
+================================================================================
+PART 3: MEASUREMENT INVARIANCE
+================================================================================
+
+----------------------------------------------------------------------
+MEASUREMENT INVARIANCE BY AGE (Young 18-34 vs Older 35+)
+----------------------------------------------------------------------
+
+  Young (18-34): n=177
+  Older (35+):   n=403
+
+  Step 1: Configural Invariance (separate CFA per group)
+
+  Young:  chi2=184.31  df=98  chi2/df=1.8807  CFI=0.8873  TLI=0.8620  RMSEA=0.0707  AIC=73.92  BIC=194.61
+  Older:  chi2=345.56  df=98  chi2/df=3.5262  CFI=0.9029  TLI=0.8811  RMSEA=0.0793  AIC=74.29  BIC=226.24
+
+  Step 2: Metric Invariance (constrained loadings)
+  Method: Compare pooled CFA fit with sum-of-groups configural chi-square.
+
+  Pooled: chi2=405.26  df=98  chi2/df=4.1353  CFI=0.9054  TLI=0.8842  RMSEA=0.0736  AIC=74.60  BIC=240.40
+
+  Configural chi2 (sum):       529.87 (df=196)
+  Metric chi2 (pooled):        405.26 (df=98)
+  Delta chi2:                  124.61
+  Delta df:                    98
+  p-value (chi2 diff test):    0.0361
+  Configural CFI (weighted):   0.8982
+  Metric CFI (pooled):         0.9054
+  Delta CFI:                   0.0073
+  Metric invariance (DCFI < 0.01): SUPPORTED
+
+  Factor Loading Comparison (Young vs Older):
+  Latent   Indicator                    Young    Older     Diff
+  ---------------------------------------------------------
+  re_attract RE                           1.301    0.940    0.361
+  re_individual RE                           1.000    1.000    0.000
+  re_opportunities RE                           0.756    0.772   -0.016
+  se_accommodation SE                           0.824    1.162   -0.338
+  se_energy SE                           1.024    1.156   -0.132
+  se_recycling SE                           1.000    1.000    0.000
+  se_transport SE                           0.899    1.222   -0.323
+  se_waste SE                           1.119    1.145   -0.026
+  sev_drought SEV                          1.721    1.361    0.360
+  sev_floods SEV                          1.427    1.403    0.024
+  sev_landscape SEV                          1.636    1.306    0.329
+  sev_temperature SEV                          1.000    1.000    0.000
+  sev_wildfires SEV                          1.235    1.326   -0.091
+  vuln_awareness VULN                         0.316    0.230    0.086
+  vuln_impact VULN                         1.000    1.000    0.000
+  vuln_sustainability VULN                         0.873    1.054   -0.181
+
+----------------------------------------------------------------------
+MEASUREMENT INVARIANCE BY GENDER (Male vs Female)
+----------------------------------------------------------------------
+
+  Male:   n=300
+  Female: n=280
+
+  Step 1: Configural Invariance (separate CFA per group)
+
+  Male:   chi2=256.44  df=98  chi2/df=2.6167  CFI=0.9002  TLI=0.8778  RMSEA=0.0735  AIC=74.29  BIC=215.03
+  Female: chi2=254.43  df=98  chi2/df=2.5963  CFI=0.8959  TLI=0.8725  RMSEA=0.0756  AIC=74.18  BIC=212.30
+
+  Step 2: Metric Invariance
+
+  Configural chi2 (sum):       510.87 (df=196)
+  Metric chi2 (pooled):        405.26 (df=98)
+  Delta chi2:                  105.61
+  Delta df:                    98
+  p-value (chi2 diff test):    0.2819
+  Configural CFI (weighted):   0.8981
+  Metric CFI (pooled):         0.9054
+  Delta CFI:                   0.0073
+  Metric invariance (DCFI < 0.01): SUPPORTED
+
+  Factor Loading Comparison (Male vs Female):
+  Latent   Indicator                     Male   Female     Diff
+  ---------------------------------------------------------
+  re_attract RE                           1.178    0.965    0.213
+  re_individual RE                           1.000    1.000    0.000
+  re_opportunities RE                           0.879    0.701    0.177
+  se_accommodation SE                           1.035    1.031    0.004
+  se_energy SE                           1.014    1.244   -0.231
+  se_recycling SE                           1.000    1.000    0.000
+  se_transport SE                           1.107    1.066    0.041
+  se_waste SE                           1.121    1.130   -0.009
+  sev_drought SEV                          1.563    1.538    0.025
+  sev_floods SEV                          1.556    1.404    0.152
+  sev_landscape SEV                          1.424    1.454   -0.030
+  sev_temperature SEV                          1.000    1.000    0.000
+  sev_wildfires SEV                          1.512    1.153    0.359
+  vuln_awareness VULN                         0.162    0.579   -0.416
+  vuln_impact VULN                         1.000    1.000    0.000
+  vuln_sustainability VULN                         0.979    1.086   -0.107
+
+================================================================================
+MEASUREMENT INVARIANCE SUMMARY
+================================================================================
+
+  Grouping                 DCFI   Dp(chi2)      Invariance
+  -----------------------------------------------------
+  Age (Young/Older)      0.0073     0.0361       SUPPORTED
+  Gender (M/F)           0.0073     0.2819       SUPPORTED
+
+  Note: DCFI < 0.01 criterion (Chen, 2007) used to evaluate metric invariance.
+  The chi-square difference test is sensitive to sample size; DCFI is preferred.
+
+
+================================================================================
+ALL ANALYSES COMPLETE
+Results saved to: /Users/charalamposagiropoulos/Documents/Research_Projects/Project_Christi/scripts/../output/tables/alternative_models.txt
+================================================================================

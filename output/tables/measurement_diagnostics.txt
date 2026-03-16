@@ -1,0 +1,262 @@
+CFA sample size (listwise): 580
+
+======================================================================
+CFA MODEL FIT
+======================================================================
+Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.699
+Number of iterations: 39
+Params: 1.292 1.471 1.422 1.399 1.018 0.267 1.109 1.135 1.109 1.056 0.765 1.039 0.504 0.272 0.502 0.420 0.156 0.212 0.210 0.491 0.357 0.185 0.553 0.786 0.805 0.684 0.413 0.420 0.800 0.382 0.623 0.870 0.636 0.563 0.762 0.684 0.505 0.479
+  chi2        : 405.2633
+  DoF         : 98
+  CFI         : 0.9054
+  TLI         : 0.8842
+  RMSEA       : 0.0736
+  GFI         : 0.8797
+  AGFI        : 0.8527
+  NFI         : 0.8797
+  AIC         : 74.6025
+  BIC         : 240.3976
+  chi2/dof    : 4.1353
+
+Standardized loadings method: Est. Std (16 loadings)
+
+======================================================================
+1. AVERAGE VARIANCE EXTRACTED (AVE)
+======================================================================
+
+  SEV (n_items=5):
+    AVE = 0.5115
+    Threshold: AVE > 0.50 => PASS
+    Individual loadings:
+      sev_temperature           lambda=0.6537  lambda^2=0.4273
+      sev_wildfires             lambda=0.6921  lambda^2=0.4790
+      sev_drought               lambda=0.7701  lambda^2=0.5931
+      sev_floods                lambda=0.7030  lambda^2=0.4942
+      sev_landscape             lambda=0.7510  lambda^2=0.5640
+
+  VULN (n_items=3):
+    AVE = 0.3520
+    Threshold: AVE > 0.50 => BELOW THRESHOLD
+    Individual loadings:
+      vuln_impact               lambda=0.7019  lambda^2=0.4927
+      vuln_sustainability       lambda=0.7175  lambda^2=0.5148
+      vuln_awareness            lambda=0.2205  lambda^2=0.0486
+
+  SE (n_items=5):
+    AVE = 0.5319
+    Threshold: AVE > 0.50 => PASS
+    Individual loadings:
+      se_recycling              lambda=0.7379  lambda^2=0.5445
+      se_energy                 lambda=0.7744  lambda^2=0.5997
+      se_waste                  lambda=0.7930  lambda^2=0.6288
+      se_transport              lambda=0.6601  lambda^2=0.4358
+      se_accommodation          lambda=0.6713  lambda^2=0.4506
+
+  RE (n_items=3):
+    AVE = 0.3847
+    Threshold: AVE > 0.50 => BELOW THRESHOLD
+    Individual loadings:
+      re_individual             lambda=0.6249  lambda^2=0.3905
+      re_opportunities          lambda=0.5177  lambda^2=0.2681
+      re_attract                lambda=0.7040  lambda^2=0.4956
+
+======================================================================
+2. COMPOSITE RELIABILITY (CR)
+======================================================================
+  SEV   : CR = 0.8392  PASS
+  VULN  : CR = 0.5805  BELOW 0.70
+  SE    : CR = 0.8496  PASS
+  RE    : CR = 0.6488  BELOW 0.70
+
+======================================================================
+3. FORNELL-LARCKER CRITERION
+======================================================================
+
+  Fornell-Larcker Matrix (diagonal = sqrt(AVE), off-diagonal = correlations):
+               SEV      VULN        SE        RE
+  SEV       0.7152    0.4617    0.4613    0.3395
+  VULN      0.4617    0.5933    0.3735    0.7190
+  SE        0.4613    0.3735    0.7293    0.5398
+  RE        0.3395    0.7190    0.5398    0.6203
+
+  Pairwise checks (sqrt(AVE) should exceed inter-construct correlation):
+    SEV-VULN: |r|=0.4617, sqrt(AVE_SEV)=0.7152, sqrt(AVE_VULN)=0.5933 => PASS
+    SEV-SE: |r|=0.4613, sqrt(AVE_SEV)=0.7152, sqrt(AVE_SE)=0.7293 => PASS
+    SEV-RE: |r|=0.3395, sqrt(AVE_SEV)=0.7152, sqrt(AVE_RE)=0.6203 => PASS
+    VULN-SE: |r|=0.3735, sqrt(AVE_VULN)=0.5933, sqrt(AVE_SE)=0.7293 => PASS
+    VULN-RE: |r|=0.7190, sqrt(AVE_VULN)=0.5933, sqrt(AVE_RE)=0.6203 => FAIL
+    SE-RE: |r|=0.5398, sqrt(AVE_SE)=0.7293, sqrt(AVE_RE)=0.6203 => PASS
+
+======================================================================
+4. HTMT (HETEROTRAIT-MONOTRAIT RATIO)
+======================================================================
+
+               SEV      VULN        SE        RE
+  SEV          ---    0.5148    0.4857    0.3265
+  VULN      0.5148       ---    0.4155    0.7661
+  SE        0.4857    0.4155       ---    0.5412
+  RE        0.3265    0.7661    0.5412       ---
+
+  HTMT threshold: < 0.85 (strict) or < 0.90 (liberal)
+    SEV-VULN: HTMT=0.5148 => PASS (<0.85)
+    SEV-SE: HTMT=0.4857 => PASS (<0.85)
+    SEV-RE: HTMT=0.3265 => PASS (<0.85)
+    VULN-SE: HTMT=0.4155 => PASS (<0.85)
+    VULN-RE: HTMT=0.7661 => PASS (<0.85)
+    SE-RE: HTMT=0.5412 => PASS (<0.85)
+
+======================================================================
+5. SKEWNESS AND KURTOSIS (16 INDICATOR ITEMS)
+======================================================================
+
+  Item                          N    Mean      SD     Skew     Kurt
+  -----------------------------------------------------------------
+  sev_temperature             580   4.176   0.992   -1.135    0.714
+  sev_wildfires               580   3.933   1.210   -0.903   -0.204
+  sev_drought                 580   3.621   1.239   -0.585   -0.641
+  sev_floods                  580   3.347   1.312   -0.379   -0.938
+  sev_landscape               580   3.186   1.209   -0.232   -0.817
+  vuln_impact                 580   3.786   0.999   -0.720    0.195
+  vuln_sustainability         580   3.771   0.994   -0.575   -0.164
+  vuln_awareness              580   3.816   0.849   -0.420    0.054
+  se_recycling                580   4.384   0.961   -1.582    1.912
+  se_energy                   580   4.112   1.016   -0.979    0.301
+  se_waste                    580   4.064   1.015   -0.834   -0.128
+  se_transport                580   3.759   1.192   -0.662   -0.500
+  se_accommodation            580   3.683   1.116   -0.531   -0.494
+  re_individual               580   3.122   1.137   -0.185   -0.660
+  re_opportunities            580   3.329   1.050   -0.357   -0.423
+  re_attract                  580   3.567   1.048   -0.544   -0.058
+
+  Note: Kurtosis is excess kurtosis (normal = 0).
+  Acceptable range: |skewness| < 2, |kurtosis| < 7 (Curran et al., 1996)
+
+======================================================================
+6. SRMR (STANDARDIZED ROOT MEAN SQUARE RESIDUAL)
+======================================================================
+  SRMR = 0.0541
+  Threshold: SRMR < 0.08 => PASS
+
+======================================================================
+7. VARIANCE INFLATION FACTOR (VIF)
+======================================================================
+
+  VIF computed on n=580 observations
+
+  Predictor                      VIF
+  -----------------------------------
+  severity_mean                1.301
+  vulnerability_mean           1.375
+  se_mean                      1.371
+  re_mean                      1.464
+  female                       1.131
+  young                        1.045
+  high_edu                     1.015
+
+  Threshold: VIF < 5 acceptable, < 10 tolerable
+
+======================================================================
+8. NON-RESPONSE BIAS TEST (EARLY vs. LATE RESPONDENTS)
+======================================================================
+
+  Early respondents: n=290, Late respondents: n=290
+
+  Variable                   Early M   Late M        t        p   Sig
+  -----------------------------------------------------------------
+  severity_mean                3.588    3.717   -1.660   0.0975      
+  vulnerability_mean           3.768    3.814   -0.811   0.4176      
+  se_mean                      3.903    4.097   -2.816   0.0050    **
+  re_mean                      3.298    3.382   -1.217   0.2242      
+  pm_destination               3.169    3.200   -0.335   0.7381      
+  pm_wtp                       1.944    2.050   -1.609   0.1081      
+
+  Interpretation: Non-significant p-values suggest no non-response bias.
+
+======================================================================
+9. MISSING DATA RATES
+======================================================================
+
+  Variable                           N  Missing  % Missing
+  -------------------------------------------------------
+  sev_temperature                  580        0      0.00%
+  sev_wildfires                    580        0      0.00%
+  sev_drought                      580        0      0.00%
+  sev_floods                       580        0      0.00%
+  sev_landscape                    580        0      0.00%
+  vuln_impact                      580        0      0.00%
+  vuln_sustainability              580        0      0.00%
+  vuln_awareness                   580        0      0.00%
+  se_recycling                     580        0      0.00%
+  se_energy                        580        0      0.00%
+  se_waste                         580        0      0.00%
+  se_transport                     580        0      0.00%
+  se_accommodation                 580        0      0.00%
+  re_individual                    580        0      0.00%
+  re_opportunities                 580        0      0.00%
+  re_attract                       580        0      0.00%
+  age                              580        0      0.00%
+  gender                           580        0      0.00%
+  education                        580       60     10.34%
+  marital_status                   580       32      5.52%
+  employment                       580      101     17.41%
+  income                           580      211     36.38%
+  female                           580        0      0.00%
+  young                            580        0      0.00%
+  high_edu                         580        0      0.00%
+
+======================================================================
+10. SEM STRUCTURAL PATH COEFFICIENTS (UNSTANDARDIZED + STANDARDIZED)
+======================================================================
+
+  SEM sample: 580 (listwise deletion)
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.791
+Number of iterations: 45
+Params: 1.286 1.476 1.422 1.407 1.052 0.278 1.111 1.136 1.096 1.034 0.737 0.978 0.487 0.068 1.293 -0.203 -0.078 0.339 0.340 -0.019 0.858 0.220 0.360 0.419 0.347 0.628 0.579 0.749 0.806 0.702 0.405 0.416 0.809 0.374 0.619 0.873 0.629 0.564 0.769 0.685 0.550 0.494
+  chi2        : 458.7225
+  DoF         : 111
+  CFI         : 0.9006
+  TLI         : 0.8782
+  RMSEA       : 0.0736
+  GFI         : 0.8738
+  chi2/dof    : 4.1326
+
+  DV                 IV          B (unstd)       SE        z        p   Beta (std)
+  ---------------------------------------------------------------------------------------
+  VULN               SEV            0.4868    0.063    7.731   0.0000 ***       0.4718
+  SE                 SEV            0.3391    0.063    5.425   0.0000 ***       0.3084
+  SE                 VULN           0.3397    0.065    5.241   0.0000 ***       0.3188
+  RE                 SEV           -0.0191    0.073   -0.262   0.7936          -0.0168
+  RE                 VULN           0.8578    0.102    8.422   0.0000 ***       0.7787
+  pm_destination     SEV            0.0684    0.095    0.723   0.4697           0.0397
+  pm_destination     VULN           1.2931    0.238    5.425   0.0000 ***       0.7749
+  pm_destination     SE            -0.2035    0.078   -2.597   0.0094  **      -0.1299
+  pm_destination     RE            -0.0778    0.175   -0.446   0.6559          -0.0514
+
+  Measurement Loadings (Unstandardized + Standardized):
+
+  Construct Indicator                  B (unstd)       SE        z        p   Beta (std)
+  ------------------------------------------------------------------------------------
+  sev_temperature SEV                           1.0000      ---      ---      ---           0.6528
+  sev_wildfires SEV                           1.2865    0.093   13.788   0.0000 ***       0.6885
+  sev_drought SEV                           1.4758    0.098   15.006   0.0000 ***       0.7718
+  sev_floods SEV                           1.4217    0.102   13.995   0.0000 ***       0.7018
+  sev_landscape SEV                           1.4072    0.095   14.769   0.0000 ***       0.7542
+  vuln_impact VULN                          1.0000      ---      ---      ---           0.6694
+  vuln_sustainability VULN                          1.0517    0.079   13.348   0.0000 ***       0.7070
+  vuln_awareness VULN                          0.2783    0.060    4.664   0.0000 ***       0.2192
+  se_recycling SE                            1.0000      ---      ---      ---           0.7409
+  se_energy SE                            1.1113    0.063   17.587   0.0000 ***       0.7792
+  se_waste SE                            1.1363    0.063   17.950   0.0000 ***       0.7975
+  se_transport SE                            1.0958    0.074   14.839   0.0000 ***       0.6551
+  se_accommodation SE                            1.0344    0.069   14.952   0.0000 ***       0.6601
+  re_individual RE                            1.0000      ---      ---      ---           0.6477
+  re_opportunities RE                            0.7372    0.078    9.460   0.0000 ***       0.5171
+  re_attract RE                            0.9783    0.088   11.166   0.0000 ***       0.6872

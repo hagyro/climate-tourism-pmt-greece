@@ -1,0 +1,287 @@
+========================================================================
+TOURISM DEMAND MODEL: CLIMATE SEVERITY (WILDFIRE) AS REGRESSOR
+========================================================================
+
+─── Raw Data ───
+ year  summer_arrivals  burned_area_ha  number_of_fires
+ 2018         21114048           15464              793
+ 2019         21773974            9153              657
+ 2020          6594368            9300             1060
+ 2021         13492470          108418             1250
+ 2022         20635585           18807              962
+ 2023         22835108          136499              941
+ 2024         23686702           43593              301
+
+========================================================================
+MODEL 1: Log-log specification (all years, COVID dummy)
+  DV: log(summer_arrivals)
+  IVs: log(burned_area_ha), trend, covid_dummy
+========================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           log_arrivals   R-squared:                       0.917
+Model:                            OLS   Adj. R-squared:                  0.835
+Method:                 Least Squares   F-statistic:                     34.36
+Date:                Mon, 16 Mar 2026   Prob (F-statistic):            0.00800
+Time:                        01:55:22   Log-Likelihood:                 4.7100
+No. Observations:                   7   AIC:                            -1.420
+Df Residuals:                       3   BIC:                            -1.636
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         15.1526      0.743     20.385      0.000      13.696      16.610
+log_burned     0.1827      0.081      2.249      0.025       0.023       0.342
+trend         -0.0357      0.025     -1.449      0.147      -0.084       0.013
+covid         -0.8970      0.102     -8.829      0.000      -1.096      -0.698
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   3.105
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.725
+Skew:                          -0.359   Prob(JB):                        0.696
+Kurtosis:                       1.596   Cond. No.                         129.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 1 lags and without small sample correction
+
+========================================================================
+MODEL 1b: Log-log specification (excluding 2020-2021)
+  DV: log(summer_arrivals)
+  IVs: log(burned_area_ha), trend
+  N = 5 observations (severe small-sample caveat)
+========================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           log_arrivals   R-squared:                       0.475
+Model:                            OLS   Adj. R-squared:                 -0.050
+Method:                 Least Squares   F-statistic:                     14.71
+Date:                Mon, 16 Mar 2026   Prob (F-statistic):             0.0637
+Time:                        01:55:22   Log-Likelihood:                 9.4485
+No. Observations:                   5   AIC:                            -12.90
+Df Residuals:                       2   BIC:                            -14.07
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         16.6814      0.170     97.862      0.000      16.347      17.015
+log_burned     0.0194      0.018      1.050      0.294      -0.017       0.056
+trend          0.0082      0.011      0.767      0.443      -0.013       0.029
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   2.262
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.409
+Skew:                          -0.559   Prob(JB):                        0.815
+Kurtosis:                       2.157   Cond. No.                         161.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 1 lags and without small sample correction
+
+========================================================================
+MODEL 2: Burned area in levels (robustness)
+  DV: log(summer_arrivals)
+  IVs: burned_area_ha (in hectares), trend, covid_dummy
+========================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           log_arrivals   R-squared:                       0.878
+Model:                            OLS   Adj. R-squared:                  0.757
+Method:                 Least Squares   F-statistic:                     17.71
+Date:                Mon, 16 Mar 2026   Prob (F-statistic):             0.0206
+Time:                        01:55:22   Log-Likelihood:                 3.3565
+No. Observations:                   7   AIC:                             1.287
+Df Residuals:                       3   BIC:                             1.071
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+==================================================================================
+                     coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------
+const             16.8133      0.038    442.049      0.000      16.739      16.888
+burned_area_ha  2.854e-06   2.05e-06      1.390      0.164   -1.17e-06    6.88e-06
+trend             -0.0110      0.023     -0.480      0.631      -0.056       0.034
+covid             -0.8941      0.136     -6.552      0.000      -1.162      -0.627
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   3.015
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.443
+Skew:                          -0.293   Prob(JB):                        0.801
+Kurtosis:                       1.916   Cond. No.                     1.80e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 1 lags and without small sample correction
+[2] The condition number is large, 1.8e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+========================================================================
+MODEL 3: Lagged burned area (fires in t affect arrivals in t+1?)
+  DV: log(summer_arrivals)
+  IVs: log(burned_area_ha, t-1), trend, covid_dummy
+  N = 6 (first obs dropped due to lag)
+========================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           log_arrivals   R-squared:                       0.813
+Model:                            OLS   Adj. R-squared:                  0.533
+Method:                 Least Squares   F-statistic:                     14.45
+Date:                Mon, 16 Mar 2026   Prob (F-statistic):             0.0654
+Time:                        01:55:22   Log-Likelihood:                 1.2391
+No. Observations:                   6   AIC:                             5.522
+Df Residuals:                       2   BIC:                             4.689
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+===================================================================================
+                      coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const              17.4123      0.543     32.049      0.000      16.347      18.477
+log_burned_lag1    -0.0692      0.059     -1.175      0.240      -0.185       0.046
+trend               0.0613      0.036      1.688      0.091      -0.010       0.133
+covid              -0.8745      0.209     -4.189      0.000      -1.284      -0.465
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   3.183
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.044
+Skew:                          -0.003   Prob(JB):                        0.978
+Kurtosis:                       2.582   Cond. No.                         167.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 1 lags and without small sample correction
+
+========================================================================
+MODEL 4: Growth rates
+  DV: YoY arrivals growth rate
+  IVs: YoY burned area change rate, covid_dummy
+========================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:        arrivals_growth   R-squared:                       0.485
+Model:                            OLS   Adj. R-squared:                  0.142
+Method:                 Least Squares   F-statistic:                     2.187
+Date:                Mon, 16 Mar 2026   Prob (F-statistic):              0.259
+Time:                        01:55:22   Log-Likelihood:                -2.7193
+No. Observations:                   6   AIC:                             11.44
+Df Residuals:                       3   BIC:                             10.81
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+const             0.0739      0.120      0.615      0.539      -0.162       0.309
+burned_change     0.0942      0.051      1.852      0.064      -0.005       0.194
+covid            -0.4021      0.327     -1.228      0.219      -1.044       0.240
+==============================================================================
+Omnibus:                          nan   Durbin-Watson:                   2.575
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.424
+Skew:                          -0.063   Prob(JB):                        0.809
+Kurtosis:                       1.703   Cond. No.                         12.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 1 lags and without small sample correction
+
+========================================================================
+SUMMARY: Key Burned-Area Coefficients Across Specifications
+========================================================================
+                         Model        Variable      Coef SE (HAC) p-value Significant (5%) R-squared  N
+M1: log-log (all, COVID dummy)      log_burned  0.182656 0.081234  0.0245              Yes    0.9174  7
+    M1b: log-log (excl. COVID)      log_burned  0.019376 0.018461  0.2939               No    0.4751  5
+ M2: levels (all, COVID dummy)  burned_area_ha  0.000003 0.000002  0.1644               No    0.8784  7
+            M3: lagged log-log log_burned_lag1 -0.069162 0.058848  0.2399               No    0.8132  6
+              M4: growth rates   burned_change  0.094192 0.050849  0.0640               No    0.4852  6
+
+========================================================================
+INTERPRETATION
+========================================================================
+  Model 1 (log-log, all years): A 1% increase in burned area is
+  associated with a 0.1827% change in summer arrivals (p=0.0245).
+  Model 1b (excl. COVID): elasticity = 0.0194 (p=0.2939).
+  Model 3 (lagged): A 1% increase in burned area in year t is
+  associated with a -0.0692% change in arrivals in t+1 (p=0.2399).
+
+========================================================================
+WTP MONETIZATION (from survey ordered logit)
+========================================================================
+
+  WTP variable: pm_wtp (4-point ordinal)
+  Total valid responses: 565
+
+  WTP Distribution:
+  ---------------------------------------------
+    1 = None (0%)      :  n= 158  ( 28.0%)
+    2 = Up to 10%      :  n= 268  ( 47.4%)
+    3 = 10-20%         :  n= 122  ( 21.6%)
+    4 = Over 20%       :  n=  17  (  3.0%)
+  ---------------------------------------------
+    Mean WTP category: 2.00
+    Median WTP category: 2.0
+
+  Ordered logit result (from 13_vuln_sensitivity / ordered_logit_wtp.csv):
+    response_efficacy OR = 1.8711 (p < 0.001)
+    => A one-unit increase in response efficacy is associated with
+       1.87x higher odds of being in a higher WTP category.
+
+  Monetization assumptions:
+    Median Greek household disposable income: €20,000
+    Average tourism expenditure per trip: €750
+    WTP category midpoints: None=0%, Up to 10%=5%, 10-20%=15%, Over 20%=25%
+
+  Expected WTP premium (weighted by sample distribution):
+    E[WTP premium] = 6.36% of trip cost
+    E[WTP premium] = €47.72 per trip
+
+  Per-category monetary WTP:
+    Cat 1 (None (0%)      ):   0.0% => €  0.00 per trip
+    Cat 2 (Up to 10%      ):   5.0% => € 37.50 per trip
+    Cat 3 (10-20%         ):  15.0% => €112.50 per trip
+    Cat 4 (Over 20%       ):  25.0% => €187.50 per trip
+
+  Impact of response efficacy (conceptual):
+    Baseline E[WTP premium] = €47.72 per trip
+    With OR=1.87 for response efficacy, a 1-unit increase in
+    response efficacy shifts the WTP distribution upward, increasing
+    the odds of being in each higher category by 87%.
+
+  Shifted WTP distribution (response_efficacy + 1 unit):
+    Cat 1:  28.0% ->  17.2%
+    Cat 2:  47.4% ->  44.9%
+    Cat 3:  21.6% ->  32.4%
+    Cat 4:   3.0% ->   5.5%
+
+    E[WTP premium] shifts from €47.72 to €63.60
+    Marginal WTP increase: €15.88 per trip
+    => A 1-unit increase in response efficacy is associated with
+       an additional €15.88 WTP premium per trip
+       (≈2.12% of average trip cost)
+
+========================================================================
+LIMITATIONS
+========================================================================
+
+  1. SEVERE SMALL-SAMPLE PROBLEM: The demand model uses only 7 annual
+     observations (2018-2024), or 5 excluding COVID years. With k=3-4
+     regressors, degrees of freedom are critically low (df=1-3).
+     Standard asymptotic inference (t-tests, F-tests) is unreliable.
+     Results should be interpreted as descriptive correlations, not
+     causal estimates.
+
+  2. OMITTED VARIABLES: A proper tourism demand function would include
+     relative prices (CPI ratio, exchange rates), origin-country GDP,
+     marketing expenditure, air connectivity, competing destinations'
+     fire severity, etc. The coefficients here are likely biased.
+
+  3. TEMPORAL AGGREGATION: Annual data masks within-season dynamics.
+     A fire in August may not affect June-July arrivals. Monthly or
+     weekly panel data would be more informative.
+
+  4. ENDOGENEITY: Tourism infrastructure and fire prevention may be
+     co-determined. Arrivals data includes domestic tourists who may
+     respond differently to fires than international visitors.
+
+  5. WTP MONETIZATION: Based on stated preferences (hypothetical bias).
+     The midpoint assumption for WTP categories introduces measurement
+     error. The €750 average trip expenditure is an approximation.
+
+  6. COVID CONFOUNDING: The 2020-2021 observations are driven almost
+     entirely by pandemic restrictions, making it impossible to
+     identify fire effects in those years.
+

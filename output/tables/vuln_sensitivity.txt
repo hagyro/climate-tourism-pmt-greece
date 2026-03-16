@@ -1,0 +1,356 @@
+==========================================================================================
+VULN SENSITIVITY ANALYSIS — Measurement Model Robustness
+Script: 13_vuln_sensitivity.py
+Addresses MC6: VULN low AVE/CR due to weak vuln_awareness loading
+==========================================================================================
+
+Data loaded: 580 observations, 63 variables
+
+======================================================================
+  MODEL: Original
+======================================================================
+
+  Sample size (listwise): 580
+
+  --- CFA ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.699
+Number of iterations: 39
+Params: 1.292 1.471 1.422 1.399 1.018 0.267 1.109 1.135 1.109 1.056 0.765 1.039 0.504 0.272 0.357 0.502 0.420 0.156 0.212 0.210 0.491 0.185 0.553 0.786 0.805 0.684 0.413 0.420 0.800 0.382 0.623 0.870 0.636 0.563 0.762 0.684 0.505 0.479
+    chi2      : 405.2633
+    df        : 98
+    chi2/df   : 4.1353
+    CFI       : 0.9054
+    TLI       : 0.8842
+    RMSEA     : 0.0736
+    AIC       : 74.6025
+    BIC       : 240.3976
+
+  Standardized Factor Loadings:
+    Construct Indicator                    Loading
+    -------------------------------------------
+    SEV      sev_temperature               0.6537
+    SEV      sev_wildfires                 0.6921
+    SEV      sev_drought                   0.7701
+    SEV      sev_floods                    0.7030
+    SEV      sev_landscape                 0.7510
+    VULN     vuln_impact                   0.7019
+    VULN     vuln_sustainability           0.7175
+    VULN     vuln_awareness                0.2205 *WEAK*
+    SE       se_recycling                  0.7379
+    SE       se_energy                     0.7744
+    SE       se_waste                      0.7930
+    SE       se_transport                  0.6601
+    SE       se_accommodation              0.6713
+    RE       re_individual                 0.6249
+    RE       re_opportunities              0.5177
+    RE       re_attract                    0.7040
+
+  Construct Reliability:
+    Construct  Items      AVE       CR   AVE>=0.5   CR>=0.7
+    -------------------------------------------------
+    SEV           5    0.512    0.839        Yes       Yes
+    VULN          3    0.352    0.580         NO        NO
+    SE            5    0.532    0.850        Yes       Yes
+    RE            3    0.385    0.649         NO        NO
+
+  --- Full Structural SEM ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.791
+Number of iterations: 45
+Params: 1.286 1.476 1.422 1.407 1.052 0.278 1.111 1.136 1.096 1.034 0.737 0.978 0.487 0.339 0.340 -0.019 0.858 0.068 1.293 -0.203 -0.078 0.220 0.360 0.419 0.347 0.628 0.579 0.749 0.806 0.702 0.405 0.416 0.809 0.374 0.619 0.873 0.629 0.564 0.769 0.685 0.550 0.494
+    chi2      : 458.7225
+    df        : 111
+    chi2/df   : 4.1326
+    CFI       : 0.9006
+    TLI       : 0.8782
+    RMSEA     : 0.0736
+    AIC       : 82.4182
+    BIC       : 265.6654
+
+  Structural Path Coefficients:
+    DV                 IV              Est       SE        z        p
+    --------------------------------------------------------------
+    VULN               SEV           0.487    0.063    7.731   0.0000 ***
+    SE                 SEV           0.339    0.063    5.425   0.0000 ***
+    SE                 VULN          0.340    0.065    5.241   0.0000 ***
+    RE                 SEV          -0.019    0.073   -0.262   0.7936 
+    RE                 VULN          0.858    0.102    8.422   0.0000 ***
+    pm_destination     SEV           0.068    0.095    0.723   0.4697 
+    pm_destination     VULN          1.293    0.238    5.425   0.0000 ***
+    pm_destination     SE           -0.203    0.078   -2.597   0.0094 **
+    pm_destination     RE           -0.078    0.175   -0.446   0.6559 
+
+======================================================================
+  MODEL: Revised-VULN
+======================================================================
+
+  Sample size (listwise): 580
+
+  --- CFA ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.672
+Number of iterations: 38
+Params: 1.292 1.468 1.423 1.399 0.996 1.109 1.135 1.109 1.056 0.766 1.031 0.507 0.272 0.361 0.502 0.420 0.157 0.212 0.209 0.507 0.186 0.558 0.783 0.803 0.684 0.413 0.420 0.800 0.382 0.626 0.868 0.636 0.563 0.761 0.489 0.485
+    chi2      : 389.4777
+    df        : 84
+    chi2/df   : 4.6366
+    CFI       : 0.9053
+    TLI       : 0.8816
+    RMSEA     : 0.0793
+    AIC       : 70.6570
+    BIC       : 227.7260
+
+  Standardized Factor Loadings:
+    Construct Indicator                    Loading
+    -------------------------------------------
+    SEV      sev_temperature               0.6536
+    SEV      sev_wildfires                 0.6925
+    SEV      sev_drought                   0.7690
+    SEV      sev_floods                    0.7037
+    SEV      sev_landscape                 0.7510
+    VULN     vuln_impact                   0.7132
+    VULN     vuln_sustainability           0.7135
+    SE       se_recycling                  0.7379
+    SE       se_energy                     0.7743
+    SE       se_waste                      0.7930
+    SE       se_transport                  0.6601
+    SE       se_accommodation              0.6711
+    RE       re_individual                 0.6271
+    RE       re_opportunities              0.5200
+    RE       re_attract                    0.7009
+
+  Construct Reliability:
+    Construct  Items      AVE       CR   AVE>=0.5   CR>=0.7
+    -------------------------------------------------
+    SEV           5    0.511    0.839        Yes       Yes
+    VULN          2    0.509    0.675        Yes        NO
+    SE            5    0.532    0.850        Yes       Yes
+    RE            3    0.385    0.649         NO        NO
+
+  --- Full Structural SEM ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.766
+Number of iterations: 44
+Params: 1.286 1.475 1.422 1.407 1.046 1.112 1.136 1.096 1.034 0.736 0.971 0.483 0.344 0.332 -0.005 0.838 0.084 1.245 -0.201 -0.049 0.228 0.360 0.419 0.356 0.634 0.583 0.745 0.804 0.703 0.404 0.416 0.809 0.375 0.621 0.872 0.628 0.564 0.769 0.542 0.491
+    chi2      : 444.0028
+    df        : 96
+    chi2/df   : 4.6250
+    CFI       : 0.8999
+    TLI       : 0.8749
+    RMSEA     : 0.0791
+    AIC       : 78.4690
+    BIC       : 252.9901
+
+  Structural Path Coefficients:
+    DV                 IV              Est       SE        z        p
+    --------------------------------------------------------------
+    VULN               SEV           0.483    0.063    7.634   0.0000 ***
+    SE                 SEV           0.344    0.062    5.526   0.0000 ***
+    SE                 VULN          0.332    0.064    5.192   0.0000 ***
+    RE                 SEV          -0.005    0.073   -0.072   0.9426 
+    RE                 VULN          0.838    0.100    8.363   0.0000 ***
+    pm_destination     SEV           0.084    0.093    0.902   0.3671 
+    pm_destination     VULN          1.245    0.227    5.484   0.0000 ***
+    pm_destination     SE           -0.201    0.078   -2.572   0.0101 *
+    pm_destination     RE           -0.049    0.167   -0.295   0.7682 
+
+======================================================================
+  MODEL: Revised-Both
+======================================================================
+
+  Sample size (listwise): 580
+
+  --- CFA ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.602
+Number of iterations: 35
+Params: 1.292 1.469 1.423 1.399 1.057 1.113 1.135 1.112 1.058 1.205 0.410 0.258 0.321 0.501 0.420 0.149 0.212 0.204 0.477 0.180 0.501 0.880 0.683 0.410 0.422 0.798 0.383 0.625 0.868 0.636 0.563 0.762 0.518 0.454
+    chi2      : 349.1096
+    df        : 71
+    chi2/df   : 4.9170
+    CFI       : 0.9097
+    TLI       : 0.8843
+    RMSEA     : 0.0823
+    AIC       : 66.7962
+    BIC       : 215.1391
+
+  Standardized Factor Loadings:
+    Construct Indicator                    Loading
+    -------------------------------------------
+    SEV      sev_temperature               0.6538
+    SEV      sev_wildfires                 0.6923
+    SEV      sev_drought                   0.7694
+    SEV      sev_floods                    0.7036
+    SEV      sev_landscape                 0.7511
+    VULN     vuln_impact                   0.6923
+    VULN     vuln_sustainability           0.7349
+    SE       se_recycling                  0.7365
+    SE       se_energy                     0.7756
+    SE       se_waste                      0.7921
+    SE       se_transport                  0.6609
+    SE       se_accommodation              0.6715
+    RE       re_individual                 0.5639
+    RE       re_attract                    0.7368
+
+  Construct Reliability:
+    Construct  Items      AVE       CR   AVE>=0.5   CR>=0.7
+    -------------------------------------------------
+    SEV           5    0.512    0.839        Yes       Yes
+    VULN          2    0.510    0.675        Yes        NO
+    SE            5    0.532    0.850        Yes       Yes
+    RE            2    0.430    0.598         NO        NO
+
+  --- Full Structural SEM ---
+  Optimization: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated successfully
+Objective value: 0.691
+Number of iterations: 38
+Params: 1.288 1.476 1.424 1.410 1.069 1.113 1.136 1.097 1.034 1.119 0.478 0.344 0.339 0.012 0.792 0.087 1.207 -0.214 0.025 0.160 0.359 0.418 0.347 0.632 0.544 0.848 0.703 0.403 0.417 0.809 0.375 0.621 0.872 0.628 0.564 0.769 0.553 0.481
+    chi2      : 400.6175
+    df        : 82
+    chi2/df   : 4.8856
+    CFI       : 0.9044
+    TLI       : 0.8776
+    RMSEA     : 0.0819
+    AIC       : 74.6186
+    BIC       : 240.4136
+
+  Structural Path Coefficients:
+    DV                 IV              Est       SE        z        p
+    --------------------------------------------------------------
+    VULN               SEV           0.478    0.063    7.603   0.0000 ***
+    SE                 SEV           0.344    0.062    5.514   0.0000 ***
+    SE                 VULN          0.339    0.065    5.214   0.0000 ***
+    RE                 SEV           0.012    0.069    0.176   0.8605 
+    RE                 VULN          0.792    0.101    7.840   0.0000 ***
+    pm_destination     SEV           0.087    0.091    0.957   0.3384 
+    pm_destination     VULN          1.207    0.253    4.762   0.0000 ***
+    pm_destination     SE           -0.214    0.078   -2.739   0.0062 **
+    pm_destination     RE            0.025    0.218    0.114   0.9091 
+
+
+==========================================================================================
+COMPARISON TABLE: Original vs Revised-VULN vs Revised-Both
+==========================================================================================
+
+  --- CFA Model Fit ---
+    Index                Original     Revised-VULN     Revised-Both
+    ---------------------------------------------------------------
+    chi2                 405.2633         389.4777         349.1096
+    df                         98               84               71
+    chi2/df                4.1353           4.6366           4.9170
+    CFI                    0.9054           0.9053           0.9097
+    TLI                    0.8842           0.8816           0.8843
+    RMSEA                  0.0736           0.0793           0.0823
+    SRMR                      nan              nan              nan
+    AIC                   74.6025          70.6570          66.7962
+    BIC                  240.3976         227.7260         215.1391
+
+  --- SEM Model Fit ---
+    Index                Original     Revised-VULN     Revised-Both
+    ---------------------------------------------------------------
+    chi2                 458.7225         444.0028         400.6175
+    df                        111               96               82
+    chi2/df                4.1326           4.6250           4.8856
+    CFI                    0.9006           0.8999           0.9044
+    TLI                    0.8782           0.8749           0.8776
+    RMSEA                  0.0736           0.0791           0.0819
+    SRMR                      nan              nan              nan
+    AIC                   82.4182          78.4690          74.6186
+    BIC                  265.6654         252.9901         240.4136
+
+  --- AVE and CR by Construct ---
+
+    SEV:
+      Metric           Original     Revised-VULN     Revised-Both
+      AVE                0.512           0.511           0.512
+      CR                 0.839           0.839           0.839
+      Items                   5                5                5
+
+    VULN:
+      Metric           Original     Revised-VULN     Revised-Both
+      AVE                0.352 !           0.509           0.510
+      CR                 0.580 !           0.675 !           0.675 !
+      Items                   3                2                2
+
+    SE:
+      Metric           Original     Revised-VULN     Revised-Both
+      AVE                0.532           0.532           0.532
+      CR                 0.850           0.850           0.850
+      Items                   5                5                5
+
+    RE:
+      Metric           Original     Revised-VULN     Revised-Both
+      AVE                0.385 !           0.385 !           0.430 !
+      CR                 0.649 !           0.649 !           0.598 !
+      Items                   3                3                2
+
+  --- Structural Path Coefficients (SEM) ---
+    Path                              Original     Revised-VULN     Revised-Both
+    ----------------------------------------------------------------------------
+    VULN <- SEV                      0.487 ***        0.483 ***        0.478 ***
+    SE <- SEV                        0.339 ***        0.344 ***        0.344 ***
+    SE <- VULN                       0.340 ***        0.332 ***        0.339 ***
+    RE <- SEV                       -0.019           -0.005            0.012    
+    RE <- VULN                       0.858 ***        0.838 ***        0.792 ***
+    pm_destination <- SEV            0.068            0.084            0.087    
+    pm_destination <- VULN           1.293 ***        1.245 ***        1.207 ***
+    pm_destination <- SE            -0.203  **       -0.201   *       -0.214  **
+    pm_destination <- RE            -0.078           -0.049            0.025    
+
+  --- Key Findings ---
+
+  1. VULN construct:
+     Original:      AVE=0.352, CR=0.580 (3 items)
+     Revised-VULN:  AVE=0.509, CR=0.675 (2 items)
+     Revised-Both:  AVE=0.510, CR=0.675 (2 items)
+     Dropping vuln_awareness: AVE >= 0.5? YES  |  CR >= 0.7? NO
+
+  2. RE construct:
+     Original:      AVE=0.385, CR=0.649 (3 items)
+     Revised-Both:  AVE=0.430, CR=0.598 (2 items)
+     Dropping re_opportunities: AVE >= 0.5? NO  |  CR >= 0.7? NO
+
+  3. SEM Fit Comparison:
+     CFI       : Original=0.9006  Revised-VULN=0.8999  Revised-Both=0.9044  
+     TLI       : Original=0.8782  Revised-VULN=0.8749  Revised-Both=0.8776  
+     RMSEA     : Original=0.0736  Revised-VULN=0.0791  Revised-Both=0.0819  
+     chi2/df   : Original=4.1326  Revised-VULN=4.6250  Revised-Both=4.8856  
+
+  4. Substantive stability of structural paths:
+     VULN <- SEV: STABLE  (range: 0.478 to 0.487)
+     SE <- SEV: STABLE  (range: 0.339 to 0.344)
+     SE <- VULN: STABLE  (range: 0.332 to 0.340)
+     RE <- SEV: STABLE  (range: -0.019 to 0.012)
+     RE <- VULN: STABLE  (range: 0.792 to 0.858)
+     pm_destination <- SEV: STABLE  (range: 0.068 to 0.087)
+     pm_destination <- VULN: STABLE  (range: 1.207 to 1.293)
+     pm_destination <- SE: STABLE  (range: -0.214 to -0.201)
+     pm_destination <- RE: STABLE  (range: -0.078 to 0.025)
+
+  Note: '!' flags indicate AVE < 0.5 or CR < 0.7 (below threshold).
+  Significance: *** p<0.001, ** p<0.01, * p<0.05
+
+
+==========================================================================================
+ANALYSIS COMPLETE
+Results saved to: /Users/charalamposagiropoulos/Documents/Research_Projects/Project_Christi/scripts/../output/tables/vuln_sensitivity.txt
+==========================================================================================

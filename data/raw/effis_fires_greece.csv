@@ -1,0 +1,8 @@
+year,burned_area_ha,number_of_fires,source
+2018,15464,793,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2019,9153,657,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2020,9300,1060,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2021,108418,1250,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2022,18807,962,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2023,136499,941,"EFFIS European Fire Database, JRC Annual Report 2023 (report_2023.xlsx)"
+2024,43593,301,"EFFIS Rapid Damage Assessment, JRC Advance Report 2024 (JRC141505). Note: fires mapped >= 30ha only"

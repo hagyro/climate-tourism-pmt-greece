@@ -1,0 +1,112 @@
+SENSITIVITY ANALYSIS: SINGLE-ITEM DV RELIABILITY CORRECTION
+================================================================================
+
+Sample size: 580
+Observed Var(pm_destination): 1.2436
+
+Method: Phantom latent variable PM =~ 1*pm_destination
+Error variance fixed at Var(item) * (1 - reliability)
+
+Reliability assumptions and fixed error variances:
+--------------------------------------------------
+Reliability     Error Var       True Var       
+0.70            0.3731          0.8705         
+0.85            0.1865          1.0570         
+0.90            0.1244          1.1192         
+
+STRUCTURAL PATH COEFFICIENTS (beta, SE, z, p)
+================================================================================
+
+
+--- baseline ---
+  CFI=0.9006, TLI=0.8782, RMSEA=0.0736
+
+  DV                 IV           beta       SE        z        p
+  -------------------------------------------------------
+  VULN               SEV         0.487    0.063    7.731   0.0000 ***
+  SE                 SEV         0.339    0.063    5.425   0.0000 ***
+  SE                 VULN        0.340    0.065    5.241   0.0000 ***
+  RE                 SEV        -0.019    0.073   -0.262   0.7936 
+  RE                 VULN        0.858    0.102    8.422   0.0000 ***
+  pm_destination     SEV         0.068    0.095    0.723   0.4697 
+  pm_destination     VULN        1.293    0.238    5.425   0.0000 ***
+  pm_destination     SE         -0.203    0.078   -2.597   0.0094 **
+  pm_destination     RE         -0.078    0.175   -0.446   0.6559 
+
+--- r=0.70 ---
+  CFI=0.9163, TLI=0.8967, RMSEA=0.0736
+
+  DV                 IV           beta       SE        z        p
+  -------------------------------------------------------
+  VULN               SEV         0.487    0.063    7.730   0.0000 ***
+  SE                 SEV         0.339    0.063    5.427   0.0000 ***
+  SE                 VULN        0.340    0.065    5.242   0.0000 ***
+  RE                 SEV        -0.019    0.073   -0.257   0.7970 
+  RE                 VULN        0.858    0.102    8.423   0.0000 ***
+  PM                 SEV         0.069    0.095    0.731   0.4646 
+  PM                 VULN        1.293    0.238    5.428   0.0000 ***
+  PM                 SE         -0.204    0.078   -2.601   0.0093 **
+  PM                 RE         -0.077    0.174   -0.443   0.6574 
+
+--- r=0.85 ---
+  CFI=0.9388, TLI=0.9245, RMSEA=0.0736
+
+  DV                 IV           beta       SE        z        p
+  -------------------------------------------------------
+  VULN               SEV         0.487    0.063    7.736   0.0000 ***
+  SE                 SEV         0.339    0.062    5.425   0.0000 ***
+  SE                 VULN        0.340    0.065    5.241   0.0000 ***
+  RE                 SEV        -0.020    0.073   -0.268   0.7885 
+  RE                 VULN        0.858    0.102    8.421   0.0000 ***
+  PM                 SEV         0.068    0.095    0.715   0.4748 
+  PM                 VULN        1.293    0.238    5.423   0.0000 ***
+  PM                 SE         -0.203    0.078   -2.593   0.0095 **
+  PM                 RE         -0.077    0.175   -0.442   0.6584 
+
+--- r=0.90 ---
+  CFI=0.9529, TLI=0.9419, RMSEA=0.0736
+
+  DV                 IV           beta       SE        z        p
+  -------------------------------------------------------
+  VULN               SEV         0.487    0.063    7.733   0.0000 ***
+  SE                 SEV         0.339    0.062    5.427   0.0000 ***
+  SE                 VULN        0.339    0.065    5.239   0.0000 ***
+  RE                 SEV        -0.019    0.073   -0.264   0.7916 
+  RE                 VULN        0.857    0.102    8.421   0.0000 ***
+  PM                 SEV         0.068    0.095    0.722   0.4703 
+  PM                 VULN        1.292    0.238    5.425   0.0000 ***
+  PM                 SE         -0.203    0.078   -2.596   0.0094 **
+  PM                 RE         -0.077    0.175   -0.440   0.6598 
+
+
+SUMMARY: KEY PATH COMPARISON
+================================================================================
+
+Path                 Condition           beta          p   Sig?  Direction
+---------------------------------------------------------------------------
+PM<-VULN             baseline           1.293     0.0000    YES   positive
+PM<-VULN             r=0.70             1.293     0.0000    YES   positive
+PM<-VULN             r=0.85             1.293     0.0000    YES   positive
+PM<-VULN             r=0.90             1.292     0.0000    YES   positive
+
+PM<-SE               baseline          -0.203     0.0094    YES   negative
+PM<-SE               r=0.70            -0.204     0.0093    YES   negative
+PM<-SE               r=0.85            -0.203     0.0095    YES   negative
+PM<-SE               r=0.90            -0.203     0.0094    YES   negative
+
+
+MODEL FIT COMPARISON
+------------------------------------------------------------
+Condition            CFI      TLI    RMSEA
+------------------------------------------------------------
+baseline          0.9006   0.8782   0.0736
+r=0.70            0.9163   0.8967   0.0736
+r=0.85            0.9388   0.9245   0.0736
+r=0.90            0.9529   0.9419   0.0736
+
+
+ROBUSTNESS CONCLUSION
+------------------------------------------------------------
+All key paths (VULN->PM, SE->PM) maintain the same significance
+and direction across all reliability assumptions (r=0.70, 0.85, 0.90).
+Results are ROBUST to single-item reliability correction.
